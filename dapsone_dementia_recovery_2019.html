@@ -1,0 +1,371 @@
+
+<h2 class="sr-only">Recovery of Dementia Syndrome following Dapsone Treatment — animated patient case study from Lee et al. Dement Geriatr Cogn Disord Extra 2019</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.stage { padding: 1rem 0; }
+.cite { font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; }
+
+/* timeline */
+.tl { position: relative; padding: 0 0 0 2rem; }
+.tl::before { content:''; position:absolute; left:7px; top:0; bottom:0; width:2px; background:var(--color-border-tertiary); }
+.tl-item { position:relative; margin-bottom:1.4rem; }
+.tl-dot { position:absolute; left:-2rem; top:3px; width:14px; height:14px; border-radius:50%; border:2px solid; }
+.tl-dot.good  { background:#1D9E75; border-color:#1D9E75; }
+.tl-dot.bad   { background:#E24B4A; border-color:#E24B4A; }
+.tl-dot.warn  { background:#EF9F27; border-color:#EF9F27; }
+.tl-dot.drug  { background:#378ADD; border-color:#378ADD; }
+.tl-date { font-size:11px; color:var(--color-text-secondary); font-weight:500; }
+.tl-text { font-size:13px; color:var(--color-text-primary); margin-top:2px; line-height:1.5; }
+.tl-sub  { font-size:11.5px; color:var(--color-text-secondary); margin-top:1px; }
+
+/* score cards */
+.score-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:12px; }
+.score-card { background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:10px 12px; position:relative; overflow:hidden; }
+.score-name { font-size:10px; font-weight:500; color:var(--color-text-secondary); margin-bottom:4px; }
+.score-vals { display:flex; align-items:baseline; gap:6px; }
+.score-before { font-size:18px; font-weight:500; color:#E24B4A; }
+.score-arrow { font-size:13px; color:var(--color-text-secondary); }
+.score-after  { font-size:18px; font-weight:500; color:#1D9E75; }
+.score-note { font-size:10px; color:var(--color-text-tertiary); margin-top:3px; }
+.score-bar { height:3px; border-radius:2px; margin-top:6px; background:var(--color-border-tertiary); }
+.score-bar-fill { height:100%; border-radius:2px; transition:width 1.2s ease; }
+.badge { display:inline-block; font-size:10px; padding:2px 7px; border-radius:var(--border-radius-md); margin-top:4px; }
+.badge.improved { background:rgba(29,158,117,0.12); color:#0F6E56; }
+.badge.same     { background:rgba(136,135,128,0.15); color:#5F5E5A; }
+
+/* mech diagram */
+.mech { display:flex; align-items:center; gap:0; flex-wrap:wrap; margin:12px 0; }
+.mech-box { background:var(--color-background-secondary); border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-md); padding:8px 10px; font-size:12px; text-align:center; flex:1; min-width:90px; }
+.mech-box small { display:block; font-size:10px; color:var(--color-text-secondary); margin-top:2px; }
+.mech-arr { font-size:18px; color:var(--color-text-tertiary); padding:0 4px; }
+.mech-box.highlight { border-color:#378ADD; background:rgba(55,138,221,0.08); }
+.mech-box.block { border-color:#1D9E75; background:rgba(29,158,117,0.08); }
+
+/* legend */
+.legend { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; padding:12px; background:var(--color-background-secondary); border-radius:var(--border-radius-md); }
+.leg-item { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--color-text-secondary); }
+.leg-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+/* tabs */
+.tabs { display:flex; gap:0; border-bottom:1px solid var(--color-border-tertiary); margin-bottom:16px; }
+.tab { padding:8px 14px; font-size:12px; cursor:pointer; border:none; background:none; color:var(--color-text-secondary); border-bottom:2px solid transparent; transition:all .2s; }
+.tab.active { color:var(--color-text-primary); border-bottom-color:#378ADD; font-weight:500; }
+.panel { display:none; }
+.panel.active { display:block; }
+
+/* dose timeline */
+.dose-row { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:0.5px solid var(--color-border-tertiary); font-size:12px; }
+.dose-year { width:36px; font-weight:500; color:var(--color-text-primary); font-size:11px; }
+.dose-bar-wrap { flex:1; background:var(--color-border-tertiary); border-radius:2px; height:14px; position:relative; overflow:hidden; }
+.dose-bar-fill { height:100%; border-radius:2px; transition:width 0.8s ease; display:flex; align-items:center; padding-left:6px; }
+.dose-bar-fill span { font-size:9px; color:white; font-weight:500; white-space:nowrap; }
+
+.section-label { font-size:11px; font-weight:500; color:var(--color-text-secondary); text-transform:none; letter-spacing:0.02em; margin-bottom:8px; padding-bottom:4px; border-bottom:0.5px solid var(--color-border-tertiary); }
+</style>
+
+<div class="stage">
+
+<!-- HEADER -->
+<div style="margin-bottom:1.5rem;">
+  <p style="font-size:11px; color:var(--color-text-secondary); margin-bottom:6px;">
+    Lee J et al. · <em>Dement Geriatr Cogn Disord Extra</em> · 2019 · doi:10.1159/000504880
+  </p>
+  <p style="font-size:13px; color:var(--color-text-primary); line-height:1.6; max-width:620px;">
+    A prospective 11-year case study (2008–2019) showing that dapsone — an anti-inflammatory drug that suppresses myeloperoxidase (MPO) — reversed Alzheimer's dementia to mild cognitive impairment (MCI) and restored daily function.
+  </p>
+  <p style="font-size:13px; color:var(--color-text-secondary); margin-top:4px; max-width:620px;">
+    이 연구는 항염증제 다프손(MPO 억제제)을 이용해 알츠하이머 치매를 경도인지장애(MCI)로 역전시키고 일상생활을 회복한 11년 추적 증례를 보고합니다.
+  </p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('timeline')">① Patient Timeline · 환자 경과</button>
+  <button class="tab" onclick="showTab('scores')">② Clinical Scores · 임상 점수</button>
+  <button class="tab" onclick="showTab('mech')">③ Mechanism · 기전</button>
+  <button class="tab" onclick="showTab('dose')">④ Dapsone Dose History · 투약 기록</button>
+</div>
+
+<!-- ① TIMELINE -->
+<div id="timeline" class="panel active">
+  <p class="section-label">Patient timeline (female, born 1933 · 환자 타임라인, 여성, 1933년생)</p>
+
+  <div class="tl">
+
+    <div class="tl-item">
+      <div class="tl-dot good"></div>
+      <div class="tl-date">2008 · Feb</div>
+      <div class="tl-text">MCI diagnosed at Seoul National University Hospital (Boramae)</div>
+      <div class="tl-sub">서울대병원(보라매)에서 경도인지장애(MCI) 진단 · MMSE &amp; MRI 검사. 우측 기저핵 소공 확인.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot drug"></div>
+      <div class="tl-date">2010 Aug → 2015 Mar</div>
+      <div class="tl-text">Dapsone 50–100 mg/day started for MCI</div>
+      <div class="tl-sub">다프손 투약 시작. 기억장애 증상 소실. 손녀 돌봄·장보기·청구서 관리 등 일상 복귀.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot warn"></div>
+      <div class="tl-date">2015 Mar</div>
+      <div class="tl-text">Dapsone supply discontinued in South Korea</div>
+      <div class="tl-sub">국내 다프손 생산 중단 (태극제약). 식약처, 나병 전용 허가로 전환.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot bad"></div>
+      <div class="tl-date">2018 · May–Jun</div>
+      <div class="tl-text">Dementia worsened → Alzheimer's disease diagnosed (Dobong General Hospital)</div>
+      <div class="tl-sub">MCI → 알츠하이머 치매로 진행. 도봉병원 MRI &amp; 경희 경희 늘푸른병원 이형길 신경과 전문의 확진.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot bad"></div>
+      <div class="tl-date">2018 · Oct–Nov</div>
+      <div class="tl-text">Aricept (donepezil) prescribed → severe side effects</div>
+      <div class="tl-sub">아리셉트 처방 후 심각한 부작용(저혈압·서맥·변비·보행이상 등) 호소. 1/2정으로 감량 후 재증가했지만 부작용 지속.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot drug"></div>
+      <div class="tl-date">2018 · Nov 28</div>
+      <div class="tl-text">Dapsone re-started (imported from Germany, 50 mg × 2/day)</div>
+      <div class="tl-sub">독일 Riemser사 다프손(DAPSON-Fatol 50 mg) 한국희귀의약품센터 통해 재도입. 하루 100 mg 투약 재시작.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot good"></div>
+      <div class="tl-date">2018 · Nov → 2019 · Jan</div>
+      <div class="tl-text">Dementia syndrome reversed → MCI recovered · NPI-Q normalized · daily life restored</div>
+      <div class="tl-sub">2019년 1월 서울대병원 재검사: NPI-Q 30 → 0점, K-IADL 정상 회복. 이상 행동 소실. 일상생활 복귀.</div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Improvement / 호전</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#E24B4A"></div>Worsening / 악화</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#EF9F27"></div>Drug unavailable / 약물 중단</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>Drug administration / 투약</div>
+  </div>
+</div>
+
+<!-- ② CLINICAL SCORES -->
+<div id="scores" class="panel">
+  <p class="section-label">Seoul National University Hospital neuropsychological evaluation · 서울대병원 신경심리검사 비교</p>
+  <p style="font-size:12px; color:var(--color-text-secondary); margin-bottom:12px;">Nov 6, 2018 (on Aricept) → Jan 14, 2019 (on Dapsone) · 아리셉트 복용 중 → 다프손 복용 후</p>
+
+  <div class="score-grid" id="scoreGrid"></div>
+
+  <div style="margin-top:14px; padding:10px 12px; background:rgba(29,158,117,0.07); border-radius:var(--border-radius-md); border:0.5px solid rgba(29,158,117,0.3);">
+    <p style="font-size:12px; color:var(--color-text-primary); font-weight:500; margin-bottom:3px;">Key finding · 핵심 발견</p>
+    <p style="font-size:12px; color:var(--color-text-secondary); line-height:1.6;">
+      MMSE and CDR scores showed no significant change — yet NPI-Q (neuropsychiatric symptoms) normalised completely (30 → 0) and K-IADL (daily function) reached normal range. <strong>Behavioral and functional recovery preceded cognitive score recovery.</strong>
+    </p>
+    <p style="font-size:12px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">
+      MMSE·CDR 수치는 큰 변화 없었으나 이상행동(NPI-Q 30→0)이 완전 소실되고 일상생활 능력(K-IADL)이 정상 회복됨. <strong>행동·기능 회복이 인지 점수 회복에 선행.</strong>
+    </p>
+  </div>
+
+  <div class="legend" style="margin-top:12px;">
+    <div class="leg-item"><div class="leg-dot" style="background:#E24B4A"></div>Score on Aricept / 아리셉트 복용 시</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Score on Dapsone / 다프손 복용 후</div>
+  </div>
+  <p class="cite">Table 1 · Lee et al. Dement Geriatr Cogn Disord Extra 2019;10:1–12</p>
+</div>
+
+<!-- ③ MECHANISM -->
+<div id="mech" class="panel">
+  <p class="section-label">How dapsone controls brain inflammation · 다프손의 뇌 염증 억제 기전</p>
+
+  <div class="mech">
+    <div class="mech-box">
+      <strong>Foreign body / 이물질</strong><br>
+      <small>Brain cell attacked<br>뇌세포 침입</small>
+    </div>
+    <div class="mech-arr">→</div>
+    <div class="mech-box highlight">
+      <strong>Neutrophil MPO<br>호중구 미엘로퍼옥시다제</strong>
+      <small>H₂O₂ + Cl⁻ → HOCl<br>(hypochlorous acid / 차아염소산)</small>
+    </div>
+    <div class="mech-arr">→</div>
+    <div class="mech-box bad" style="border-color:#E24B4A; background:rgba(226,75,74,0.07);">
+      <strong>Neuroinflammation<br>신경 염증</strong>
+      <small>Cell death · cognitive decline<br>세포 사멸 · 인지 저하</small>
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; justify-content:center; margin:6px 0; color:var(--color-text-secondary); font-size:13px;">
+    ↓ Dapsone binds to MPO · 다프손이 MPO에 결합
+  </div>
+
+  <div class="mech">
+    <div class="mech-box">
+      <strong>Foreign body / 이물질</strong>
+      <small>뇌세포 침입</small>
+    </div>
+    <div class="mech-arr">→</div>
+    <div class="mech-box block">
+      <strong>MPO ❌ (blocked)<br>억제됨</strong>
+      <small>Dapsone competes at active site<br>경쟁적 억제</small>
+    </div>
+    <div class="mech-arr">→</div>
+    <div class="mech-box" style="border-color:#1D9E75; background:rgba(29,158,117,0.07);">
+      <strong>Inflammation ↓<br>염증 감소</strong>
+      <small>Cell preserved · function restored<br>세포 보호 · 기능 회복</small>
+    </div>
+  </div>
+
+  <div style="margin-top:14px; padding:10px 12px; background:var(--color-background-secondary); border-radius:var(--border-radius-md);">
+    <p style="font-size:12px; color:var(--color-text-primary); font-weight:500; margin-bottom:4px;">Important distinction · 중요한 구분</p>
+    <p style="font-size:12px; color:var(--color-text-secondary); line-height:1.6;">
+      Dapsone does <em>not</em> remove amyloid beta or tau protein. It controls the inflammatory cascade upstream. This suggests dementia syndrome is an <strong>inflammatory disease</strong> — treatable regardless of protein deposit status.
+    </p>
+    <p style="font-size:12px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">
+      다프손은 아밀로이드 베타나 타우 단백질을 제거하지 않습니다. 그 상위의 염증 반응을 차단합니다. 이는 치매가 <strong>염증성 질환</strong>임을 시사하며, 단백질 침착 유무와 무관하게 치료 가능함을 의미합니다.
+    </p>
+  </div>
+
+  <div class="legend" style="margin-top:12px;">
+    <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>MPO enzyme (target) / 표적 효소</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Dapsone action (blocked) / 억제 작용</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#E24B4A"></div>Inflammatory damage / 염증 손상</div>
+  </div>
+</div>
+
+<!-- ④ DOSE HISTORY -->
+<div id="dose" class="panel">
+  <p class="section-label">Dapsone prescription history 2010–2015 (Najin Pharmacy, Table 2) · 투약 기록</p>
+
+  <div id="doseList"></div>
+
+  <div style="margin-top:14px; padding:10px 12px; background:rgba(226,75,74,0.06); border-radius:var(--border-radius-md); border:0.5px solid rgba(226,75,74,0.25);">
+    <p style="font-size:12px; color:var(--color-text-primary); font-weight:500; margin-bottom:3px;">Supply gap · 공급 공백</p>
+    <p style="font-size:12px; color:var(--color-text-secondary); line-height:1.6;">
+      After March 2015, domestic dapsone production ceased. By mid-2018 (≈3 years later), the patient progressed to Alzheimer's disease — consistent with the typical MCI-to-dementia transition window of 2–3 years.
+    </p>
+    <p style="font-size:12px; color:var(--color-text-secondary); margin-top:4px;">2015년 3월 이후 국내 다프손 생산 중단 → 약 3년 후(2018년) 알츠하이머 진행. MCI→치매 전환 기간(2~3년)과 일치.</p>
+  </div>
+  <p class="cite">Table 2 · Taegeuk Pharmaceutical dapsone dispensing records 2010–2015</p>
+</div>
+
+</div><!-- end stage -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['timeline','scores','mech','dose'][i] === id);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'scores') animateScores();
+  if (id === 'dose')   renderDose();
+}
+
+/* ── SCORE DATA ── */
+const scores = [
+  { name:'MMSE',      before:18, after:17, max:30,  unit:'/30',
+    label_en:'Mini-Mental State Exam',
+    label_ko:'간이정신상태검사',
+    note_en:'No significant change (cognitive)',
+    note_ko:'인지 점수 유의미한 변화 없음',
+    direction:'lower_worse', improved:false },
+  { name:'CDR',       before:1.0, after:1.0, max:3, unit:'',
+    label_en:'Clinical Dementia Rating',
+    label_ko:'임상치매평가척도',
+    note_en:'Mild dementia — no change',
+    note_ko:'경증 치매 — 변화 없음',
+    direction:'lower_better', improved:false },
+  { name:'NPI-Q',     before:30, after:0, max:36,   unit:'/36',
+    label_en:'Neuropsychiatric Inventory',
+    label_ko:'신경정신행동검사',
+    note_en:'Abnormal behavior completely resolved',
+    note_ko:'이상행동 완전 소실 ★★',
+    direction:'lower_better', improved:true },
+  { name:'K-IADL',    before:0.6, after:0.3, max:3,  unit:'',
+    label_en:'Instrumental Activities of Daily Living',
+    label_ko:'도구적 일상생활능력',
+    note_en:'Returned to normal range (<0.43)',
+    note_ko:'정상 범위 회복(<0.43) ★★',
+    direction:'lower_better', improved:true },
+  { name:'GDS',       before:3, after:2, max:30,     unit:'/30',
+    label_en:'Geriatric Depression Scale',
+    label_ko:'노인우울척도',
+    note_en:'Normal range maintained',
+    note_ko:'정상 범위 유지',
+    direction:'lower_better', improved:true },
+  { name:'FAB',       before:16, after:14, max:18,   unit:'/18',
+    label_en:'Frontal Assessment Battery',
+    label_ko:'전두엽 기능 검사',
+    note_en:'Slight decline — frontal function',
+    note_ko:'전두엽 기능 소폭 하락',
+    direction:'higher_better', improved:false },
+];
+
+let scoresRendered = false;
+function animateScores() {
+  if (scoresRendered) return;
+  const grid = document.getElementById('scoreGrid');
+  grid.innerHTML = '';
+  scores.forEach(s => {
+    const pctBefore = s.before / s.max * 100;
+    const pctAfter  = s.after  / s.max * 100;
+    const barColor  = s.improved ? '#1D9E75' : '#888780';
+    const div = document.createElement('div');
+    div.className = 'score-card';
+    div.innerHTML = `
+      <div class="score-name">${s.name} · ${s.label_ko}</div>
+      <div class="score-vals">
+        <span class="score-before">${s.before}${s.unit}</span>
+        <span class="score-arrow">→</span>
+        <span class="score-after">${s.after}${s.unit}</span>
+      </div>
+      <div class="score-bar"><div class="score-bar-fill" id="bar-${s.name}" style="width:0%;background:${barColor}"></div></div>
+      <div class="score-note">${s.note_ko}</div>
+      <span class="badge ${s.improved ? 'improved' : 'same'}">${s.improved ? '호전 ↑' : '변화 없음'}</span>
+    `;
+    grid.appendChild(div);
+    setTimeout(() => {
+      document.getElementById('bar-' + s.name).style.width = pctAfter + '%';
+    }, 200);
+  });
+  scoresRendered = true;
+}
+
+/* ── DOSE DATA ── */
+const doseData = [
+  { year:'2010', mg: 75,  months: 4  },
+  { year:'2011', mg:100,  months:12  },
+  { year:'2012', mg:100,  months: 8  },
+  { year:'2013', mg:100,  months: 6  },
+  { year:'2014', mg:100,  months: 4  },
+  { year:'2015', mg:100,  months: 1  },
+];
+
+let doseRendered = false;
+function renderDose() {
+  if (doseRendered) return;
+  const el = document.getElementById('doseList');
+  doseData.forEach(d => {
+    const pct = Math.min(100, d.mg);
+    const div = document.createElement('div');
+    div.className = 'dose-row';
+    div.innerHTML = `
+      <div class="dose-year">${d.year}</div>
+      <div class="dose-bar-wrap">
+        <div class="dose-bar-fill" id="dose-${d.year}" style="width:0%;background:#378ADD">
+          <span>${d.mg} mg/day · ${d.months}개월</span>
+        </div>
+      </div>`;
+    el.appendChild(div);
+    setTimeout(() => {
+      document.getElementById('dose-' + d.year).style.width = pct + '%';
+    }, 200);
+  });
+  doseRendered = true;
+}
+</script>
